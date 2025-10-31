@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TodoApp{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'tasks/styles.css' %}">
+  
+
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <header class="bg-blue-600 text-white shadow-md">
+    <nav class="container mx-auto flex justify-between items-center p-4">
+        <div class="text-3xl font-bold" style="font-family: 'Pacifico', cursive;">
+  <a href="{% url 'tasks:task-list' %}" class="text-white hover:text-gray-200">ZenDo</a>
+</div>
+      <div class="flex gap-4">
+        <a href="{% url 'tasks:task-list' %}" class="font-semibold hover:text-gray-200">Home</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'tasks:profile' %}" class="hover:text-gray-200">Profile</a>
+          <a href="{% url 'tasks:task-add' %}" class="hover:text-gray-200">Add Task</a>
+        {% endif %}
+      </div>
+
+      <div>
+        {% if user.is_authenticated %}
+          <span class="mr-4">Hi, <strong>{{ user.username }}</strong></span>
+          <form action="{% url 'tasks:logout' %}" method="post" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-200">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'tasks:login' %}" class="px-3 py-1 bg-white text-blue-600 rounded hover:bg-gray-200">Login</a>
+          <a href="{% url 'tasks:signup' %}" class="px-3 py-1 bg-white text-blue-600 rounded hover:bg-gray-200 ml-2">Sign up</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow container mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>Made with ❤️ </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Sign Up - TodoApp{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-[80vh]">
+  <div class="bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-lg w-[90%] max-w-md">
+    <h1 class="text-3xl font-semibold text-center text-gray-800 mb-6">Create Your Account</h1>
+
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+      {% for field in form %}
+        <div>
+          <label class="block text-gray-700 font-medium mb-1">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p class="text-red-500 text-sm mt-1">{{ field.errors }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit"
+        class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-lg transition duration-300">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center text-gray-700 mt-5">
+      Already have an account?
+      <a href="{% url 'tasks:login' %}" class="text-green-600 hover:underline font-medium">Login here</a>.
+    </p>
+  </div>
+</div>
+
+<style>
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #d1d5db; /* gray-300 */
+    border-radius: 8px;
+    outline: none;
+    background-color: #f9fafb;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #22c55e; /* green-500 */
+    background-color: #fff;
+  }
+</style>
+{% endblock %}
