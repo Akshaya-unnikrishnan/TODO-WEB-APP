@@ -1,4 +1,4 @@
-# 📝 Django To-Do List Web App
+# 📝 ZenDo - A To-Do List Web App
 
 A clean and simple task management web application built with **Django**. This project allows users to **sign up, log in, and manage their daily tasks** efficiently with an intuitive and responsive interface.
 
